@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>My Ledger</title>
+
+<!-- External Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+
+<!-- Fonts & Icons -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+  }
+
+  h2 {
+    text-align: center;
+    font-family: Arial;
+    font-size: 35px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  h3 {
+    background-color: grey;
+    height: 50px;
+    color: gold;
+    text-align: center;
+    border-radius: 10px;
+    line-height: 50px;
+  }
+
+  form {
+    max-width: 700px;
+    margin: auto;
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  label {
+    display: inline-block;
+    width: 150px;
+    text-align: right;
+    margin-right: 10px;
+    margin-top: 10px;
+    color: blue;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 300px;
+    padding: 8px 12px;
+    font-size: 14px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-left: 10px;
+  }
+
+  textarea {
+    height: 60px;
+    resize: none;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 5px;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+  }
+
+  .button-group {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    body {
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 25px;
+    }
+    h3 {
+      font-size: 20px;
+    }
+    label {
+      font-size: 12px;
+      width: 100px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+    }
+    button {
+      width: 80%;
+      margin: 8px 0;
+      padding: 8px 12px;
+    }
+    .row {
+      flex-direction: column;
+    }
+  }
+
+  /* Layout for form sections */
+  .row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+
+  .column {
+    flex: 1;
+  }
+  .field-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  
+#Form {
+  width: 100%; /* Make it take full width of its container */
+  max-width: 700px; /* Prevent it from exceeding 800px on larger screens */
+  margin: 0 auto; /* Center horizontally */
+  box-sizing: border-box;
+  position: relative;
+  padding: 8px;
+  border-radius: 0px;
+  border: 0px solid blue;
+
+  background-image: 
+    linear-gradient(rgba(211, 211, 211, 0.1), rgba(211, 211, 211, 0.5)),
+    linear-gradient(to right, rgba(211, 211, 211, 0.1) 0%, rgba(211, 211, 211, 0) 50%, rgba(211, 211, 211, 0) 50%, rgba(211, 211, 211, 0.6) 100%),
+    linear-gradient(to left, rgba(211, 211, 211, 0.1) 0%, rgba(211, 211, 211, 0) 50%, rgba(211, 211, 211, 0) 50%, rgba(211, 211, 211, 0.6) 100%),
+    url('Images/Datacol3.jpg');
+
+  background-size: cover, cover, cover, cover;
+  background-position: center, center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+
+  backdrop-filter: blur(0px);
+}
+
+@media (max-width: 500px) {
+  #Form {
+    padding: 4px;
+  }
+}
+  
+#assessmentForm {
+  width: 100%; /* Full width on mobile */
+  max-width: 700px; /* Limit maximum width on larger screens */
+  margin: 0 auto; /* Center horizontally */
+  padding: 20px; /* Keep padding for spacing */
+  box-sizing: border-box; /* Ensure padding doesn't overflow */
+  background-image: url('Images/DataCol5.JFIF');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 0px; /* Optional: rounded corners */
+  position: relative;
+}
+
+/* Optional: Semi-transparent overlay for readability */
+#assessmentForm::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25%; /* Make overlay cover entire container */
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 0px;
+  z-index: 0;
+  /* Optional: add border if needed */
+  /* border-color: greenyellow; */
+}
+
+/* Ensure content stays above overlay */
+#assessmentForm > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional: smaller padding or font size on very small screens */
+@media (max-width: 600px) {
+  #assessmentForm {
+    padding: 10px;
+  }
+}
+  
+h1 {
+  font-size: 40px;
+  text-align: center;
+  color: black;
+  font-family: 'Brittanic', sans-serif; /* Ensure the font is loaded */
+  background-color: rgba(255, 255, 255, 0.5); /* Light semi-transparent background */
+  padding: 10px; /* Optional for spacing */
+  border-radius: 5px; /* Optional for rounded corners */
+  /* Text outline effect with shadows */
+  text-shadow: 
+    -1px -1px 0 darkgrey,
+    1px -1px 0 darkgrey,
+    -1px 1px 0 darkgrey,
+    1px 1px 0 darkgrey;
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</style>
+</head>
+<body>
+
+<form id="Form">  
+  
+<h1> Your Money Talks</h1>
+
+<!-- Search & Buttons -->
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <input type="text" id="searchID" list="studentIDs" style="width: 240px; height: 40px; font-size: 14px;" placeholder="Enter/Select ID"/>
+  <datalist id="studentIDs"></datalist>
+  <button type="button" onclick="searchByID()" style="background-color: Black; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 4px;">
+    <i class="fas fa-search"></i> Search
+  </button>
+</div>
+
+<div class="button-group" style="margin-top: 10px; text-align: center;">
+  <button type="button" onclick="submitForm()" style="background-color: blue; color: white;">
+    <i class="fas fa-paper-plane"></i> Submit
+  </button>
+  <button type="button" onclick="deleteRecord()" style="background-color: red; color: white;">
+  <i class="fas fa-trash"></i> Delete
+</button>
+  <button type="button" onclick="exportCSV()" style="background-color: green; color: black;">
+    <i class="fas fa-file-export"></i> CSV
+  </button>
+  <button type="button" onclick="clearAssessmentFields()" style="background-color: grey; color: white;">
+    <i class="fas fa-eraser"></i> Clear
+  </button>
+  <button type="button" onclick="clearAllData()" style="background-color: dimgrey; color: white;">
+    <i class="fas fa-trash"></i> Clear All
+  </button>
+  <button type="button" onclick="generateBankStatementPDF()" style="background-color: maroon; color: white;">
+    <i class="fas fa-file-pdf"></i> PDF Report
+  </button>
+</div>
+  
+  </form>
+  
+  <br>
+  
+<!-- Main Form -->
+<form id="assessmentForm">
+
+    <h2> Enter Transaction</h2>
+  
+  <!-- Hidden input for editing record -->
+  <input type="hidden" id="editingID" />
+
+  <!-- A1 - Date -->
+  <div class="field-group">
+    <label for="A1">Date:</label>
+    <input type="date" id="A1" name="A1" required />
+  </div>
+
+  <!-- Hidden ID input (for display if needed) -->
+  <input type="text" id="idNo" name="idNo" disabled style="display:none;" />
+
+  <!-- A2 - Transaction -->
+  <div class="field-group">
+    <label for="A2">Transaction:</label>
+    <select id="A2" name="A2" required>
+      <option value="" disabled selected style="color: grey;">Select</option>
+      <option value="Debit">Debit</option>
+      <option value="Credit">Credit</option>
+    </select>
+  </div>
+
+  <!-- A3 - Merchant/Persons -->
+  <div class="field-group">
+    <label for="A3">Merchant:</label>
+    <input type="text" id="A3" name="A3" required oninput="this.value = this.value.toLowerCase().replace(/\b\w/g, l => l.toUpperCase());" />
+  </div>
+
+  <!-- A4 - Amount -->
+  <div class="field-group">
+    <label for="A4">Amount (PGK):</label>
+    <input type="number" id="A4" name="A4" required min="0" step="any" />
+  </div>
+
+  <!-- A5 - Purpose -->
+  <div class="field-group">
+    <label for="A5">Purpose:</label>
+    <textarea id="A5" name="A5" required oninput="this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);"></textarea>
+  </div>
+
+  <!-- A6 - Need/Want -->
+  <div class="field-group">
+    <label for="A6">Need/Want:</label>
+    <select id="A6" name="A6" required>
+      <option value="" disabled selected style="color: grey;">Select</option>
+      <option value="Need">Need</option>
+      <option value="Want">Want</option>
+    </select>
+  </div>
+</form>
+
+  
+  
+  <br>
+  
+  
+  
+  
+  <!-- Date Range Filter for Charts -->
+<div style="text-align: center; margin-bottom: 0px;">
+  <label for="startDate">Start Date:</label>
+  <input type="date" id="startDate" />
+  &nbsp;&nbsp;
+  <label for="endDate">End Date:</label>
+  <input type="date" id="endDate" />
+  &nbsp;&nbsp;
+  <button type="button" onclick="updateChartsWithDateRange()" style="background-color: green; color: white; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer;">
+    Apply Filter
+  </button>
+</div>
+  
+  
+<style>
+  /* Existing styles ... */
+
+  /* Add this CSS for date inputs */
+  #startDate,#endDate {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 130px;
+  }
+
+  #startDate:focus, #endDate:focus {
+    border-color: #66afe9;
+    outline: none;
+  }
+</style>  
+  
+  
+  
+  
+  
+  
+  
+  <!-- After the assessment form container, add this section for charts -->
+<div style="max-width: 700px; margin: auto; margin-top: 40px;">
+  <h3 style="text-align: center;">Transaction Summary</h3>
+  <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+    <!-- Pie chart for Debit vs Credit -->
+    <div style="width: 45%; min-width: 300px;">
+      <h4 style="text-align: center;">Debit vs Credit</h4>
+      <canvas id="transactionChart"></canvas>
+    </div>
+    <!-- Pie chart for Need vs Want -->
+    <div style="width: 45%; min-width: 300px;">
+      <h4 style="text-align: center;">Need vs Want</h4>
+      <canvas id="needWantChart"></canvas>
+    </div>
+  </div>
+</div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<!-- JavaScript -->
+<script>
+  // Initialize variables
+  let lastDate = '';
+  let idCount = 0;
+
+  // Generate ID based on date
+  function generateID(selectedDate) {
+    const inputField = document.getElementById('idNo');
+    let dateObj;
+
+    if (selectedDate) {
+      dateObj = new Date(selectedDate);
+    } else {
+      dateObj = new Date();
+    }
+
+    const dateStr = dateObj.getFullYear().toString() +
+                    (dateObj.getMonth() + 1).toString().padStart(2, '0') +
+                    dateObj.getDate().toString().padStart(2, '0');
+
+    if (lastDate !== dateStr) {
+      lastDate = dateStr;
+      idCount = 1;
+    } else {
+      idCount++;
+    }
+
+    const newID = `${dateStr}_${idCount}`;
+    inputField.value = newID;
+  }
+
+  // Update list of IDs
+  function updateDatalist() {
+    const datalist = document.getElementById('studentIDs');
+    datalist.innerHTML = '';
+    const storedData = JSON.parse(localStorage.getItem('assessmentData')) || [];
+    storedData.forEach(item => {
+      const option = document.createElement('option');
+      option.value = item.idNo;
+      datalist.appendChild(option);
+    });
+  }
+
+  // Search for existing record
+  function searchByID() {
+    const searchInput = document.getElementById('searchID').value.trim();
+    const storedData = JSON.parse(localStorage.getItem('assessmentData')) || [];
+
+    const result = storedData.find(item => item.idNo === searchInput);
+    if (result) {
+      // Populate form
+      document.getElementById('A1').value = result.A1 || '';
+      document.getElementById('A2').value = result.A2 || '';
+      document.getElementById('A3').value = result.A3 || '';
+      document.getElementById('A4').value = result.A4 || '';
+      document.getElementById('A5').value = result.A5 || '';
+      document.getElementById('A6').value = result.A6 || '';
+
+      // Set editing ID
+      document.getElementById('editingID').value = result.idNo;
+    } else {
+      alert('No matching ID found.');
+    }
+  }
+
+  
+  
+  
+  
+  
+  // Clear assessment form fields and reset editing state
+function clearAllData() {
+  if (confirm("Are you sure you want to delete all data?")) {
+    // Clear local storage data
+    localStorage.removeItem('assessmentData');
+
+    // Reset the assessment form
+    document.getElementById('assessmentForm').reset();
+
+    // Clear the search input and editing ID
+    document.getElementById('searchID').value = '';
+    document.getElementById('editingID').value = '';
+
+    // Clear date range inputs
+    document.getElementById('startDate').value = '';
+    document.getElementById('endDate').value = '';
+
+    // Update data list
+    updateDatalist();
+
+    // Reset charts to zero
+    updateCharts(0, 0); // Pass dummy dates to reset counts
+  }
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  // Submit form - handle update or create
+  function submitForm() {
+    const form = document.getElementById('assessmentForm');
+    const editingID = document.getElementById('editingID').value.trim();
+
+    if (!form.checkValidity()) {
+      alert('Please fill out all required fields.');
+      return;
+    }
+
+    const dateStr = document.getElementById('A1').value;
+    if (!dateStr) {
+      alert('Please select a date.');
+      return;
+    }
+
+    const dateObj = new Date(dateStr);
+    const formattedDate =
+      dateObj.getFullYear().toString() +
+      (dateObj.getMonth() + 1).toString().padStart(2, '0') +
+      dateObj.getDate().toString().padStart(2, '0');
+
+    const storedData = JSON.parse(localStorage.getItem('assessmentData')) || [];
+
+    if (editingID) {
+      // Update existing record
+      const index = storedData.findIndex(item => item.idNo === editingID);
+      if (index !== -1) {
+        // Update fields
+        const formData = new FormData(form);
+        const dataObj = {};
+        formData.forEach((value, key) => {
+          dataObj[key] = value;
+        });
+        dataObj['idNo'] = editingID; // keep same ID
+        storedData[index] = dataObj;
+
+        localStorage.setItem('assessmentData', JSON.stringify(storedData));
+        alert('Record updated successfully!');
+        document.getElementById('editingID').value = '';
+        form.reset();
+        updateDatalist();
+        return;
+      } else {
+        // Not found, treat as new
+        alert('Original record not found. Creating new record.');
+      }
+    }
+
+    // If not editing, create new record
+    // Generate new ID
+    const existingIDs = storedData
+      .map(item => item.idNo)
+      .filter(id => id && id.startsWith(formattedDate + '_'));
+
+    let maxSequence = 0;
+    existingIDs.forEach(id => {
+      const parts = id.split('_');
+      const seq = parseInt(parts[1], 10);
+      if (!isNaN(seq) && seq > maxSequence) maxSequence = seq;
+    });
+    const newSeq = maxSequence + 1;
+    const newID = `${formattedDate}_${newSeq}`;
+    document.getElementById('idNo').value = newID;
+
+    // Collect form data
+    const formData = new FormData(form);
+    const dataObj = {};
+    formData.forEach((value, key) => {
+      dataObj[key] = value;
+    });
+    dataObj['idNo'] = newID;
+
+    // Save data
+    if (storedData.some(item => item.idNo === newID)) {
+      alert('Duplicate ID detected, please try again.');
+      return;
+    }
+
+    storedData.push(dataObj);
+    localStorage.setItem('assessmentData', JSON.stringify(storedData));
+    alert('Form submitted successfully!');
+    form.reset();
+    document.getElementById('editingID').value = '';
+    updateDatalist();
+  }
+  
+  
+  
+  
+  
+  
+
+  // Export data to CSV
+  function exportCSV() {
+    const data = JSON.parse(localStorage.getItem('assessmentData')) || [];
+    if (data.length === 0) {
+      alert('No data to export.');
+      return;
+    }
+
+    const headers = ['ID No', 'Date', 'Transaction', 'Merchant/Person', 'Amount(PGK)', 'Purpose', 'Type'];
+    let csvContent = '\uFEFF' + headers.join(',') + '\n';
+
+    data.forEach(item => {
+      const row = [
+        item.idNo || '',
+        item.A1 || '',
+        item.A2 || '',
+        item.A3 || '',
+        item.A4 || '',
+        item.A5 || '',
+        item.A6 || '',
+      ];
+      const escapedRow = row.map(field => {
+        const fieldStr = String(field).replace(/"/g, '""');
+        if (/("|,|\n)/.test(fieldStr)) {
+          return `"${fieldStr}"`;
+        } else {
+          return fieldStr;
+        }
+      });
+      csvContent += escapedRow.join(',') + '\n';
+    });
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'assessment_data.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  
+  
+  
+  
+  
+  
+  
+
+  // Generate PDF report
+async function generateBankStatementPDF() {
+  const { jsPDF } = window.jspdf;
+
+  // Get the date range from inputs
+  const startDateStr = document.getElementById('startDate').value;
+  const endDateStr = document.getElementById('endDate').value;
+
+  if (!startDateStr || !endDateStr) {
+    alert('Please select both start and end dates for the report.');
+    return;
+  }
+
+  const startDate = new Date(startDateStr);
+  const endDate = new Date(endDateStr);
+
+  if (startDate > endDate) {
+    alert('Start date cannot be after end date.');
+    return;
+  }
+
+  const data = JSON.parse(localStorage.getItem('assessmentData')) || [];
+
+  // Filter data within the selected date range
+  const filteredData = data.filter(item => {
+    const itemDate = new Date(item.A1);
+    return itemDate >= startDate && itemDate <= endDate;
+  });
+
+  if (filteredData.length === 0) {
+    alert('No data available in the selected date range.');
+    return;
+  }
+
+  // Calculate totals within the filtered data
+  const totals = { totalDebit: 0, totalCredit: 0, totalNeed: 0, totalWant: 0 };
+  filteredData.forEach(item => {
+    const amount = parseFloat(item.A4) || 0;
+    if (item.A2 === 'Debit') totals.totalDebit += amount;
+    if (item.A2 === 'Credit') totals.totalCredit += amount;
+    if (item.A6 === 'Need') totals.totalNeed += amount;
+    if (item.A6 === 'Want') totals.totalWant += amount;
+  });
+
+  // Generate PDF
+  const pdf = new jsPDF({ orientation: 'landscape' });
+  let y = 10;
+  const pageWidth = pdf.internal.pageSize.getWidth();
+
+  // Title
+  const title = 'Your Transactional Statement';
+  const titleWidth = pdf.getTextWidth(title);
+  pdf.setFontSize(18);
+  pdf.setFont('Helvetica', 'Bold');
+  pdf.text(title, (pageWidth - titleWidth) / 2, y);
+  y += 10;
+
+  // Date range info
+  const startStr = startDate.toLocaleDateString();
+  const endStr = endDate.toLocaleDateString();
+  const periodInfo = `Period: ${startStr} - ${endStr}`;
+  pdf.setFontSize(12);
+  pdf.setFont('Helvetica', 'Normal');
+  pdf.text(periodInfo, 10, y);
+  y += 12;
+
+  // Sub-header info
+  const accountInfo = 'Account: Moses Barigo';
+  const accountInfoWidth = pdf.getTextWidth(accountInfo);
+  const periodInfoWidth = pdf.getTextWidth(periodInfo);
+  pdf.text(accountInfo, 10, y);
+  pdf.text(periodInfo, pageWidth - 10 - periodInfoWidth, y);
+  y += 12;
+
+  // Table headers
+  const headers = ['ID', 'Date', 'Transaction', 'Merchant', 'Amount', 'Purpose', 'Type'];
+  const columns = headers.map(header => ({ header, width: 0 }));
+
+  // Measure header widths
+  headers.forEach((header, i) => {
+    columns[i].width = pdf.getTextWidth(header);
+  });
+
+  // Measure data widths
+  filteredData.forEach(entry => {
+    const values = [
+      entry.idNo || '',
+      entry.A1 || '',
+      entry.A2 || '',
+      entry.A3 || '',
+      entry.A4 || '',
+      entry.A5 || '',
+      entry.A6 || ''
+    ];
+    values.forEach((val, i) => {
+      const width = pdf.getTextWidth(val);
+      if (width > columns[i].width) {
+        columns[i].width = width;
+      }
+    });
+  });
+
+  // Add padding
+  const padding = 4;
+  columns.forEach(col => {
+    col.width += padding * 2;
+  });
+
+  const startX = 10;
+  // Draw header row
+  if (y + 8 > pdf.internal.pageSize.getHeight()) {
+    pdf.addPage();
+    y = 10;
+  }
+  pdf.setFontSize(10);
+  pdf.setFont('Helvetica', 'Bold');
+
+  let xPos = startX;
+  headers.forEach((header, i) => {
+    pdf.text(header, xPos + padding, y);
+    xPos += columns[i].width;
+  });
+  y += 8;
+
+  // Draw data rows
+  pdf.setFont('Helvetica', 'Normal');
+  for (const entry of filteredData) {
+    if (y + 8 > pdf.internal.pageSize.getHeight()) {
+      pdf.addPage();
+      y = 10;
+    }
+    xPos = startX;
+    const rowValues = [
+      entry.idNo || '',
+      entry.A1 || '',
+      entry.A2 || '',
+      entry.A3 || '',
+      entry.A4 || '',
+      entry.A5 || '',
+      entry.A6 || ''
+    ];
+    rowValues.forEach((val, i) => {
+      pdf.text(val, xPos + padding, y);
+      xPos += columns[i].width;
+    });
+    y += 8;
+  }
+
+  // Add a space before totals
+  y += 10;
+
+  // Add totals
+  pdf.setFontSize(10);
+  pdf.setFont('Helvetica', 'Bold');
+
+  pdf.text(`Total Debit: PGK ${totals.totalDebit.toFixed(2)}`, 10, y);
+  y += 8;
+  pdf.text(`Total Credit: PGK ${totals.totalCredit.toFixed(2)}`, 10, y);
+  y += 8;
+  pdf.text(`Total Need: PGK ${totals.totalNeed.toFixed(2)}`, 10, y);
+  y += 8;
+  pdf.text(`Total Want: PGK ${totals.totalWant.toFixed(2)}`, 10, y);
+  y += 8;
+
+  // Save PDF
+  pdf.save('Transactional_Statement.pdf');
+}
+  
+  
+  
+  
+  
+  
+  function calculateTotals() {
+  const data = JSON.parse(localStorage.getItem('assessmentData')) || [];
+  let totalDebit = 0;
+  let totalCredit = 0;
+  let totalNeed = 0;
+  let totalWant = 0;
+
+  data.forEach(item => {
+    const amount = parseFloat(item.A4) || 0;
+    if (item.A2 === 'Debit') totalDebit += amount;
+    if (item.A2 === 'Credit') totalCredit += amount;
+    if (item.A6 === 'Need') totalNeed += amount;
+    if (item.A6 === 'Want') totalWant += amount;
+  });
+
+  return {
+    totalDebit,
+    totalCredit,
+    totalNeed,
+    totalWant
+  };
+}
+  
+  
+  
+  
+  
+  
+  
+  
+function deleteRecord() {
+  const idToDelete = prompt("Enter the ID of the record to delete:");
+  if (!idToDelete) {
+    alert("No ID entered.");
+    return;
+  }
+
+  let data = JSON.parse(localStorage.getItem('assessmentData')) || [];
+  const index = data.findIndex(item => item.idNo === idToDelete);
+
+  if (index !== -1) {
+    if (confirm(`Are you sure you want to delete record ID: ${idToDelete}?`)) {
+      data.splice(index, 1);
+      localStorage.setItem('assessmentData', JSON.stringify(data));
+      alert("Record deleted successfully!");
+      updateDatalist();
+      updateCharts();
+    }
+  } else {
+    alert("ID not found.");
+  }
+}  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  // Initialize Chart.js charts
+let transactionPieChart;
+let needWantPieChart;
+
+function createCharts() {
+  const ctx1 = document.getElementById('transactionChart').getContext('2d');
+  const ctx2 = document.getElementById('needWantChart').getContext('2d');
+
+  // Initialize with default data
+  transactionPieChart = new Chart(ctx1, {
+    type: 'pie',
+    data: {
+      labels: ['Debit', 'Credit'],
+      datasets: [{
+        label: 'Transactions',
+        data: [0, 0],
+        backgroundColor: ['#36A2EB', '#FF6384'],
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: function(context) {
+          const total = context.chart._metasets[context.datasetIndex].total;
+          const currentValue = context.parsed;
+          const percentage = ((currentValue / total) * 100).toFixed(1);
+          return `${currentValue} (${percentage}%)`;
+        }}}
+      }
+    }
+  });
+
+  needWantPieChart = new Chart(ctx2, {
+    type: 'pie',
+    data: {
+      labels: ['Need', 'Want'],
+      datasets: [{
+        label: 'Preferences',
+        data: [0, 0],
+        backgroundColor: ['#4BC0C0', '#FFCE56'],
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: function(context) {
+          const total = context.chart._metasets[context.datasetIndex].total;
+          const currentValue = context.parsed;
+          const percentage = ((currentValue / total) * 100).toFixed(1);
+          return `${currentValue} (${percentage}%)`;
+        }}}
+      }
+    }
+  });
+}
+
+  
+  
+  
+  
+  
+  
+function updateCharts(startDate = null, endDate = null) {
+  const data = JSON.parse(localStorage.getItem('assessmentData')) || [];
+  let debitCount = 0;
+  let creditCount = 0;
+  let needCount = 0;
+  let wantCount = 0;
+
+  // Convert date strings to Date objects for comparison
+  const start = startDate ? new Date(startDate) : null;
+  const end = endDate ? new Date(endDate) : null;
+
+  data.forEach(item => {
+    const itemDate = new Date(item.A1);
+    // Check if itemDate is within range if range is specified
+    if ((start && itemDate < start) || (end && itemDate > end)) {
+      return; // Skip this record
+    }
+
+    if (item.A2 === 'Debit') debitCount++;
+    if (item.A2 === 'Credit') creditCount++;
+    if (item.A6 === 'Need') needCount++;
+    if (item.A6 === 'Want') wantCount++;
+  });
+
+  // Update transaction chart
+  transactionPieChart.data.datasets[0].data = [debitCount, creditCount];
+  transactionPieChart.update();
+
+  // Update Need vs Want chart
+  needWantPieChart.data.datasets[0].data = [needCount, wantCount];
+  needWantPieChart.update();
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  function calculateTotals() {
+  const data = JSON.parse(localStorage.getItem('assessmentData')) || [];
+  let totalDebit = 0;
+  let totalCredit = 0;
+  let totalNeed = 0;
+  let totalWant = 0;
+
+  data.forEach(item => {
+    const amount = parseFloat(item.A4) || 0;
+    if (item.A2 === 'Debit') totalDebit += amount;
+    if (item.A2 === 'Credit') totalCredit += amount;
+    if (item.A6 === 'Need') totalNeed += amount;
+    if (item.A6 === 'Want') totalWant += amount;
+  });
+
+  return {
+    totalDebit,
+    totalCredit,
+    totalNeed,
+    totalWant
+  };
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  function updateChartsWithDateRange() {
+  const start = document.getElementById('startDate').value;
+  const end = document.getElementById('endDate').value;
+
+  if (!start || !end) {
+    alert('Please select both start and end dates.');
+    return;
+  }
+
+  if (new Date(start) > new Date(end)) {
+    alert('Start date cannot be after end date.');
+    return;
+  }
+
+  updateCharts(start, end);
+}
+  
+  
+  
+  window.onload = () => {
+  generateID();
+  updateDatalist();
+  createCharts();
+  updateCharts(); // Initial full range
+  // Event listener for date change to generate ID
+  document.getElementById('A1').addEventListener('change', (e) => {
+    generateID(e.target.value);
+  });
+};
+  
+  
+  
+</script>
+
+</body>
+</html>
